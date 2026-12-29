@@ -135,21 +135,13 @@ The module uses the Azure Resource Group data source to retrieve existing Resour
 data "azurerm_resource_group" "rg" {
   for_each = var.public_ips
 
-  name = "${lower(var.environment)}-rg-${each.value.resource_group_name}"
+  name = each.value.resource_group_name
 }
 ```
 
 The Public IP resource uses the Resource Group name and location retrieved from Azure.
 
-## Outputs
 
-| Output | Description |
-|---|---|
-| public_ip_ids | Public IP resource IDs |
-| public_ip_addresses | Allocated Public IP addresses |
-| public_ip_names | Public IP resource names |
-
-## Deployment
 
 ### Development
 
@@ -163,29 +155,6 @@ terraform plan
 terraform apply
 ```
 
-### UAT
-
-```powershell
-cd environments/uat
-
-terraform init
-terraform fmt -recursive
-terraform validate
-terraform plan
-terraform apply
-```
-
-### Production
-
-```powershell
-cd environments/prod
-
-terraform init
-terraform fmt -recursive
-terraform validate
-terraform plan
-terraform apply
-```
 
 ## Important Notes
 
@@ -206,3 +175,8 @@ terraform apply
 ---
 
 **Infrastructure as Code | Azure Cloud | Terraform**
+## Author
+
+**Sukhjiwan Singh**
+
+[GitHub Profile](https://github.com/SukhjiwanSinghAulakh)  
